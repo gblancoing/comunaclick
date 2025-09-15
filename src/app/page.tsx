@@ -1,3 +1,4 @@
+
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
@@ -20,7 +21,7 @@ const categories = [
 export default function Home() {
   return (
     <div className="flex flex-col items-center">
-      <section className="w-full relative text-center py-20 lg:py-32 bg-card">
+      <section className="w-full relative text-center py-16 md:py-20 lg:py-32 bg-card">
         {heroImage && (
           <Image
             src={heroImage.imageUrl}
@@ -32,18 +33,18 @@ export default function Home() {
           />
         )}
         <div className="container mx-auto px-4 relative z-10">
-          <h1 className="text-4xl md:text-6xl font-headline text-primary mb-4">ComunaClick</h1>
-          <p className="text-lg md:text-2xl text-foreground mb-8 max-w-3xl mx-auto">Descubre y apoya el comercio local. Todo lo que necesitas, a un click de distancia.</p>
+          <h1 className="text-3xl md:text-6xl font-headline text-primary mb-4">ComunaClick</h1>
+          <p className="text-md md:text-2xl text-foreground mb-8 max-w-3xl mx-auto">Descubre y apoya el comercio local. Todo lo que necesitas, a un click de distancia.</p>
           <form action="/search" method="GET" className="max-w-2xl mx-auto">
             <div className="relative">
               <Input
                 type="search"
                 name="q"
                 placeholder="Busca un producto, servicio o negocio..."
-                className="w-full pl-12 pr-24 h-14 text-lg rounded-full shadow-lg"
+                className="w-full pl-10 pr-24 h-12 text-base rounded-full shadow-lg md:pl-12 md:pr-24 md:h-14 md:text-lg"
               />
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-6 w-6 text-muted-foreground" />
-              <Button type="submit" className="absolute right-2 top-1/2 -translate-y-1/2 h-11 rounded-full px-6">
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground md:h-6 md:w-6" />
+              <Button type="submit" className="absolute right-1.5 top-1/2 -translate-y-1/2 h-9 rounded-full px-4 text-sm md:h-11 md:px-6 md:text-base">
                 Buscar
               </Button>
             </div>
@@ -51,17 +52,17 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="w-full py-16">
+      <section className="w-full py-12 md:py-16">
         <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-headline text-center mb-10">Explora por Categoría</h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
+          <h2 className="text-2xl md:text-3xl font-headline text-center mb-8 md:mb-10">Explora por Categoría</h2>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
             {categories.map((category) => (
               <Link href={category.href} key={category.name} legacyBehavior>
                 <a className="group">
-                  <Card className="text-center p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 border-2 border-transparent hover:border-primary">
-                    <CardContent className="flex flex-col items-center justify-center gap-4">
-                      <category.icon className="h-12 w-12 text-primary" strokeWidth={1.5}/>
-                      <span className="text-lg font-semibold font-headline">{category.name}</span>
+                  <Card className="text-center p-4 md:p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 border-2 border-transparent hover:border-primary">
+                    <CardContent className="flex flex-col items-center justify-center gap-2 md:gap-4">
+                      <category.icon className="h-10 w-10 md:h-12 md:w-12 text-primary" strokeWidth={1.5}/>
+                      <span className="text-base md:text-lg font-semibold font-headline">{category.name}</span>
                     </CardContent>
                   </Card>
                 </a>
@@ -71,9 +72,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="w-full py-16 bg-card">
+      <section className="w-full py-12 md:py-16 bg-card">
         <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-headline text-center mb-10">Recomendado para ti</h2>
+          <h2 className="text-2xl md:text-3xl font-headline text-center mb-8 md:mb-10">Recomendado para ti</h2>
           <Suspense fallback={
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
               {[...Array(4)].map((_, i) => (
