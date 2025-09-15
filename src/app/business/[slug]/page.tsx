@@ -4,11 +4,12 @@ import Image from 'next/image';
 import { getImageById } from '@/lib/placeholder-images';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Clock, Mail, MapPin, Phone, Globe, Tag, Clock3, Calendar, Utensils, ShoppingCart, BookOpen } from 'lucide-react';
-import type { Product, Service, Business } from '@/lib/types';
+import { Clock, Mail, MapPin, Phone, Globe, Utensils, ShoppingCart, BookOpen } from 'lucide-react';
+import type { Product, Service } from '@/lib/types';
 import { UpdateInfo } from '@/components/update-info';
 import { Button } from '@/components/ui/button';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { AppointmentScheduler } from '@/components/appointment-scheduler';
+
 
 type BusinessPageProps = {
   params: {
@@ -45,7 +46,7 @@ function ServiceCard({ service }: { service: Service }) {
         <div className="text-right ml-4 shrink-0">
             <p className="font-bold text-primary text-lg">${new Intl.NumberFormat('es-CL').format(service.price)}</p>
             <div className="flex items-center justify-end text-xs text-muted-foreground mt-1">
-                <Clock3 className="h-3 w-3 mr-1" />
+                <Clock className="h-3 w-3 mr-1" />
                 <span>{service.duration} min</span>
             </div>
         </div>
@@ -54,46 +55,8 @@ function ServiceCard({ service }: { service: Service }) {
   );
 }
 
-function HairdresserActions() {
-    return (
-        <Card>
-            <CardHeader>
-                <CardTitle className="font-headline text-xl flex items-center"><Calendar className="mr-2 text-primary" /> Agendar una Cita</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-                <div className="space-y-2">
-                    <label className="text-sm font-medium">Peluquero/a</label>
-                    <Select>
-                        <SelectTrigger>
-                            <SelectValue placeholder="Selecciona un profesional" />
-                        </SelectTrigger>
-                        <SelectContent>
-                            <SelectItem value="pro1">Juan Pérez</SelectItem>
-                            <SelectItem value="pro2">María González</SelectItem>
-                            <SelectItem value="pro3">Cualquiera disponible</SelectItem>
-                        </SelectContent>
-                    </Select>
-                </div>
-                 <div className="space-y-2">
-                    <label className="text-sm font-medium">Servicio</label>
-                    <Select>
-                        <SelectTrigger>
-                            <SelectValue placeholder="Selecciona un servicio" />
-                        </SelectTrigger>
-                        <SelectContent>
-                            <SelectItem value="serv1">Corte de Dama</SelectItem>
-                            <SelectItem value="serv2">Corte de Varón</SelectItem>
-                            <SelectItem value="serv3">Coloración</SelectItem>
-                        </SelectContent>
-                    </Select>
-                </div>
-                <Button className="w-full" disabled>Ver Horarios Disponibles</Button>
-            </CardContent>
-        </Card>
-    );
-}
 
-function RestaurantActions({business}: {business: Business}) {
+function RestaurantActions() {
     return (
         <Card>
             <CardHeader>
@@ -107,12 +70,14 @@ function RestaurantActions({business}: {business: Business}) {
     )
 }
 
-function ActionsPanel({ business }: { business: Business }) {
+function ActionsPanel({ business }: { business: ReturnType<typeof getBusinessBySlug> }) {
+    if (!business) return null;
+    
     switch (business.category) {
         case 'hairdresser':
-            return <HairdresserActions />;
+            return <AppointmentScheduler business={business} />;
         case 'restaurant':
-            return <RestaurantActions business={business} />;
+            return <RestaurantActions />;
         default:
             return null;
     }
@@ -194,7 +159,7 @@ export default function BusinessPage({ params }: BusinessPageProps) {
                             <ul className="space-y-1 text-sm">
                                 {Object.entries(business.hours).map(([day, time]) => (
                                     <li key={day} className="flex justify-between">
-                                        <span className="font-semibold">{day}:</span>
+                                        <span className="font-semibold">{day.charAt(0).toUpperCase() + day.slice(1)}:</span>
                                         <span className="text-muted-foreground">{time}</span>
                                     </li>
                                 ))}
