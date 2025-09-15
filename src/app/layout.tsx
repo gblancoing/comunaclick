@@ -8,6 +8,7 @@ import './globals.css';
 import MapProvider from '@/components/map-provider';
 import { CartProvider } from '@/hooks/use-cart';
 import { usePathname } from 'next/navigation';
+import { ThemeProvider } from '@/components/theme-provider';
 
 
 // This is a client component, so we can't use Metadata here.
@@ -28,7 +29,7 @@ export default function RootLayout({
   const isDashboard = pathname.startsWith('/dashboard');
 
   return (
-    <html lang="es" className="scroll-smooth dark">
+    <html lang="es" className="scroll-smooth" suppressHydrationWarning>
       <head>
         <title>ComunaClick</title>
         <meta name="description" content="Descubre y apoya el comercio local en tu comuna." />
@@ -38,16 +39,23 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700&family=Roboto:wght@400;500&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased bg-background text-foreground">
-        <CartProvider>
-          <MapProvider>
-            <div className={`flex flex-col min-h-screen ${isDashboard ? '' : ''}`}>
-              {!isDashboard && <Header />}
-              <main className={`${isDashboard ? '' : 'flex-grow'}`}>{children}</main>
-              {!isDashboard && <Footer />}
-            </div>
-            <Toaster />
-          </MapProvider>
-        </CartProvider>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="dark"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <CartProvider>
+            <MapProvider>
+              <div className={`flex flex-col min-h-screen ${isDashboard ? '' : ''}`}>
+                {!isDashboard && <Header />}
+                <main className={`${isDashboard ? '' : 'flex-grow'}`}>{children}</main>
+                {!isDashboard && <Footer />}
+              </div>
+              <Toaster />
+            </MapProvider>
+          </CartProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

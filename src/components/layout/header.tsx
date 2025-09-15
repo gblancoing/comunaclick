@@ -16,6 +16,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
+import { ThemeToggle } from './theme-toggle';
 
 
 const navLinks = [
@@ -168,6 +169,7 @@ export function Header() {
           ))}
         </nav>
         <div className="flex items-center ml-auto gap-2">
+          <ThemeToggle />
           <Tooltip>
             <TooltipTrigger asChild>
                 <Button variant="ghost" size="icon" asChild>
