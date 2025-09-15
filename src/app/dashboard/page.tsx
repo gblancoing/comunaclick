@@ -112,7 +112,7 @@ export default function DashboardPage() {
                     </Card>
                 </div>
                 
-                <div className="grid gap-6 md:grid-cols-2">
+                <div className="space-y-6">
                     {/* Recent Sales Table */}
                     <Card>
                         <CardHeader>
