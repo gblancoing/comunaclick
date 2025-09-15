@@ -43,6 +43,7 @@ export async function checkout(items: CartItem[]): Promise<{id: string, url: str
 
   const client = new MercadoPagoConfig({ accessToken });
   const preference = new Preference(client);
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:9002';
 
   try {
     const result = await preference.create({
@@ -56,9 +57,9 @@ export async function checkout(items: CartItem[]): Promise<{id: string, url: str
           picture_url: `https://picsum.photos/seed/${item.imageId}/120/120` // Imagen de ejemplo
         })),
         back_urls: {
-          success: `${process.env.NEXT_PUBLIC_BASE_URL}/payment-success`,
-          failure: `${process.env.NEXT_PUBLIC_BASE_URL}/payment-failure`,
-          pending: `${process.env.NEXT_PUBLIC_BASE_URL}/payment-pending`,
+          success: `${baseUrl}/payment-success`,
+          failure: `${baseUrl}/payment-failure`,
+          pending: `${baseUrl}/payment-pending`,
         },
         auto_return: "approved",
       },
