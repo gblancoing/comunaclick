@@ -7,9 +7,8 @@ import Image from 'next/image';
 import { getImageById } from '@/lib/placeholder-images';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Clock, Mail, MapPin, Phone, Globe, Utensils, ShoppingCart, BookOpen, PlusCircle, ListFilter, LayoutGrid } from 'lucide-react';
+import { Clock, Mail, MapPin, Phone, Globe, LayoutGrid, PlusCircle, ListFilter } from 'lucide-react';
 import type { Product, Service, Business } from '@/lib/types';
-import { UpdateInfo } from '@/components/update-info';
 import { Button } from '@/components/ui/button';
 import { AppointmentScheduler } from '@/components/appointment-scheduler';
 import { useCart } from '@/hooks/use-cart';
@@ -205,7 +204,7 @@ export default function BusinessPage() {
 
         <footer className="bg-muted/50 mt-12 md:mt-20">
              <div className="container mx-auto px-4 py-10 md:py-16">
-                <div className="grid md:grid-cols-3 gap-8">
+                <div className="grid md:grid-cols-2 gap-8">
                     <Card>
                         <CardHeader>
                             <CardTitle className="font-headline text-lg md:text-xl">Información</CardTitle>
@@ -232,11 +231,12 @@ export default function BusinessPage() {
                             </ul>
                         </CardContent>
                     </Card>
-                    <UpdateInfo storeName={business.name} storeUrl={business.contact.website} />
                 </div>
             </div>
         </footer>
     </div>
   );
+
+    
 
     
