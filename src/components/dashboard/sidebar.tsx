@@ -19,6 +19,7 @@ const productNavItems = [
 ];
 
 const serviceNavItems = [
+    { href: '/dashboard', label: 'Panel Principal', icon: LayoutDashboard },
     { href: '/dashboard/appointments', label: 'Citas', icon: ClipboardList },
     { href: '/dashboard/calendar', label: 'Calendario', icon: Calendar },
     { href: '/dashboard/services', label: 'Servicios', icon: Settings },
@@ -46,8 +47,10 @@ const NavLink = ({ href, label, icon: Icon }: { href: string; label: string; ico
 
 
 function SidebarNav() {
-    // NOTE: In a real app, you would determine the business type from user session
-    const businessType: 'product' | 'service' | 'all' = 'all';
+    // NOTE: In a real app, you would get the business type from the logged-in user's session.
+    // We are hardcoding it to 'service' for now to show the correct dashboard view.
+    // Change to 'product' to see the other dashboard.
+    const businessType: 'product' | 'service' = 'service';
 
     return (
         <div className="flex h-full flex-col">
@@ -58,19 +61,16 @@ function SidebarNav() {
             </div>
             <div className="flex-1">
                 <nav className="grid items-start gap-1 p-2 text-sm font-medium lg:px-4">
-                    {(businessType === 'product' || businessType === 'all') && (
+                    {businessType === 'product' && (
                         <>
                             {productNavItems.map((item) => (
                                 <NavLink key={item.href} {...item} />
                             ))}
                         </>
                     )}
-                     {(businessType === 'all') && (
-                        <Separator className="my-2"/>
-                     )}
-                    {(businessType === 'service' || businessType === 'all') && (
+                    
+                    {businessType === 'service' && (
                          <>
-                            <p className="px-3 py-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider">Gestión de Servicios</p>
                             {serviceNavItems.map((item) => (
                                 <NavLink key={item.href} {...item} />
                             ))}
