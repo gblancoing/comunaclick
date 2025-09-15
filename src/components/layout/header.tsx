@@ -2,11 +2,14 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Logo } from './logo';
-import { PackagePlus, Menu, Search, Home, Gift, ShoppingCart, Trash2 } from 'lucide-react';
+import { PackagePlus, Menu, Search, Home, Gift, ShoppingCart, Trash2, Loader2 } from 'lucide-react';
 import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle, SheetFooter } from '@/components/ui/sheet';
 import { useCart } from '@/hooks/use-cart';
 import Image from 'next/image';
 import { getImageById } from '@/lib/placeholder-images';
+import { checkout } from '@/app/actions';
+import { useToast } from '@/hooks/use-toast';
+import React, { useState } from 'react';
 
 const navLinks = [
   { href: "/search", label: "Explorar", icon: Search},
@@ -17,6 +20,24 @@ const navLinks = [
 
 function CartSheet() {
     const { items, removeItem, clearCart, getTotal } = useCart();
+    const { toast } = useToast();
+    const [isCheckingOut, setIsCheckingOut] = useState(false);
+
+    const handleCheckout = async () => {
+      setIsCheckingOut(true);
+      const response = await checkout(items);
+      setIsCheckingOut(false);
+      
+      if ('url' in response) {
+        window.location.href = response.url;
+      } else {
+        toast({
+          title: "Error en el pago",
+          description: response.error,
+          variant: "destructive",
+        })
+      }
+    }
     
     return (
         <Sheet>
@@ -61,7 +82,10 @@ function CartSheet() {
                                 <span>Total:</span>
                                 <span>${new Intl.NumberFormat('es-CL').format(getTotal())}</span>
                             </div>
-                            <Button size="lg" className="w-full">Finalizar Compra</Button>
+                            <Button size="lg" className="w-full" onClick={handleCheckout} disabled={isCheckingOut}>
+                               {isCheckingOut ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+                               {isCheckingOut ? "Procesando..." : "Finalizar Compra"}
+                            </Button>
                             <Button variant="outline" className="w-full" onClick={clearCart}>Vaciar Carrito</Button>
                         </SheetFooter>
                     </>
