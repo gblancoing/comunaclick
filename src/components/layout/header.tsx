@@ -10,10 +10,16 @@ import { getImageById } from '@/lib/placeholder-images';
 import { checkout } from '@/app/actions';
 import { useToast } from '@/hooks/use-toast';
 import React, { useState } from 'react';
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
+
 
 const navLinks = [
   { href: "/search", label: "Explorar", icon: Search},
-  { href: "/dashboard", label: "Mi Negocio", icon: LayoutDashboard},
   { href: "#", label: "Ofertas", icon: Gift},
   { href: "#", label: "Blog", icon: Home},
 ];
@@ -114,8 +120,16 @@ function CartSheet() {
 
 
 export function Header() {
+  const mobileNavLinks = [
+    { href: "/search", label: "Explorar", icon: Search},
+    { href: "/dashboard", label: "Mi Negocio", icon: LayoutDashboard},
+    { href: "#", label: "Ofertas", icon: Gift},
+    { href: "#", label: "Blog", icon: Home},
+  ];
+
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+     <TooltipProvider>
       <div className="container mx-auto px-4 h-16 flex items-center">
         <div className="md:hidden mr-4">
             <Sheet>
@@ -131,7 +145,7 @@ export function Header() {
                             <Logo className="h-6 w-auto" />
                         </Link>
                         <nav className="flex flex-col space-y-2">
-                          {navLinks.map(({href, label, icon: Icon}) => (
+                          {mobileNavLinks.map(({href, label, icon: Icon}) => (
                             <Link key={label} href={href} className="flex items-center gap-3 rounded-md px-3 py-2 text-base font-medium text-foreground hover:bg-accent" prefetch={false}>
                                 <Icon className="h-5 w-5" />
                                 {label}
@@ -154,6 +168,20 @@ export function Header() {
           ))}
         </nav>
         <div className="flex items-center ml-auto gap-2">
+          <Tooltip>
+            <TooltipTrigger asChild>
+                <Button variant="ghost" size="icon" asChild>
+                  <Link href="/dashboard">
+                    <LayoutDashboard />
+                    <span className="sr-only">Mi Negocio</span>
+                  </Link>
+                </Button>
+            </TooltipTrigger>
+            <TooltipContent>
+              <p>Mi Negocio</p>
+            </TooltipContent>
+          </Tooltip>
+
           <CartSheet />
           <Button asChild>
             <Link href="/register">
@@ -163,6 +191,7 @@ export function Header() {
           </Button>
         </div>
       </div>
+      </TooltipProvider>
     </header>
   );
 }
