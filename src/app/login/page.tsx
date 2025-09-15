@@ -21,7 +21,7 @@ export default function LoginPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <form className="space-y-4">
+          <div className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
               <div className="relative">
@@ -44,8 +44,8 @@ export default function LoginPage() {
                 <Input id="password" type="password" placeholder="••••••••" className="pl-10" required />
               </div>
             </div>
-            <Button type="submit" className="w-full">
-              Ingresar
+            <Button asChild className="w-full">
+              <Link href="/dashboard">Ingresar</Link>
             </Button>
             <div className="mt-4 text-center text-sm">
                 ¿Aún no tienes una cuenta?{' '}
@@ -53,7 +53,7 @@ export default function LoginPage() {
                 Regístrate aquí
                 </Link>
             </div>
-          </form>
+          </div>
         </CardContent>
       </Card>
     </div>
