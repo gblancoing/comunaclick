@@ -1,6 +1,6 @@
 "use client";
 
-import { useFormState } from 'react-dom';
+import { useActionState } from 'react';
 import { handleStoreInfoUpdate } from '@/app/actions';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -28,7 +28,7 @@ function SubmitButton() {
 
 
 export function UpdateInfo({ storeName, storeUrl }: { storeName: string; storeUrl: string }) {
-  const [state, formAction] = useFormState(handleStoreInfoUpdate, initialState);
+  const [state, formAction] = useActionState(handleStoreInfoUpdate, initialState);
   const { toast } = useToast();
   const formRef = useRef<HTMLFormElement>(null);
 

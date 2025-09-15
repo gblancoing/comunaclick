@@ -2,7 +2,7 @@
 'use client';
 
 import { getBusinessBySlug } from '@/lib/data';
-import { notFound } from 'next/navigation';
+import { notFound, useParams } from 'next/navigation';
 import Image from 'next/image';
 import { getImageById } from '@/lib/placeholder-images';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -14,6 +14,7 @@ import { Button } from '@/components/ui/button';
 import { AppointmentScheduler } from '@/components/appointment-scheduler';
 import { useCart } from '@/hooks/use-cart';
 import { useToast } from '@/hooks/use-toast';
+import { useMemo } from 'react';
 
 type BusinessPageProps = {
   params: {
@@ -107,8 +108,11 @@ function ActionsPanel({ business }: { business: Business }) {
 }
 
 
-export default function BusinessPage({ params }: BusinessPageProps) {
-  const business = getBusinessBySlug(params.slug);
+export default function BusinessPage() {
+  const params = useParams<{ slug: string }>();
+  const slug = params.slug;
+  
+  const business = useMemo(() => getBusinessBySlug(slug), [slug]);
 
   if (!business) {
     notFound();

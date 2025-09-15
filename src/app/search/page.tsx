@@ -14,16 +14,13 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { SearchIcon } from 'lucide-react';
 import { useApiIsLoaded } from '@vis.gl/react-google-maps';
+import { useSearchParams } from 'next/navigation';
 
-type SearchPageProps = {
-  searchParams: {
-    q?: string;
-    category?: string;
-  };
-};
-
-export default function SearchPage({ searchParams }: SearchPageProps) {
-  const { q = '', category = 'all' } = searchParams;
+export default function SearchPage() {
+  const searchParams = useSearchParams();
+  const q = searchParams.get('q') || '';
+  const category = searchParams.get('category') || 'all';
+  
   const businesses = searchBusinesses(q, category === 'all' ? undefined : category);
   const isMapLoaded = useApiIsLoaded();
 
