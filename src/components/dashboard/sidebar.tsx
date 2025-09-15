@@ -10,7 +10,6 @@ import { Button } from '../ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '../ui/sheet';
 import { Menu } from 'lucide-react';
 import { useState } from 'react';
-import { Separator } from '../ui/separator';
 
 const productNavItems = [
   { href: '/dashboard', label: 'Panel Principal', icon: LayoutDashboard },
@@ -48,9 +47,11 @@ const NavLink = ({ href, label, icon: Icon }: { href: string; label: string; ico
 
 function SidebarNav() {
     // NOTE: In a real app, you would get the business type from the logged-in user's session.
-    // We are hardcoding it to 'service' for now to show the correct dashboard view.
+    // We are hardcoding it to 'service' for now to show the correct dashboard.
     // Change to 'product' to see the other dashboard.
     const businessType: 'product' | 'service' = 'service';
+    
+    const navItems = businessType === 'product' ? productNavItems : serviceNavItems;
 
     return (
         <div className="flex h-full flex-col">
@@ -61,21 +62,9 @@ function SidebarNav() {
             </div>
             <div className="flex-1">
                 <nav className="grid items-start gap-1 p-2 text-sm font-medium lg:px-4">
-                    {businessType === 'product' && (
-                        <>
-                            {productNavItems.map((item) => (
-                                <NavLink key={item.href} {...item} />
-                            ))}
-                        </>
-                    )}
-                    
-                    {businessType === 'service' && (
-                         <>
-                            {serviceNavItems.map((item) => (
-                                <NavLink key={item.href} {...item} />
-                            ))}
-                        </>
-                    )}
+                    {navItems.map((item) => (
+                        <NavLink key={item.href} {...item} />
+                    ))}
                 </nav>
             </div>
             <div className="mt-auto p-4 border-t">
