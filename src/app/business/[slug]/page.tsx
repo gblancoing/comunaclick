@@ -15,6 +15,7 @@ import { AppointmentScheduler } from '@/components/appointment-scheduler';
 import { useCart } from '@/hooks/use-cart';
 import { useToast } from '@/hooks/use-toast';
 import { useMemo } from 'react';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
 type BusinessPageProps = {
   params: {
@@ -77,6 +78,54 @@ function ServiceCard({ service }: { service: Service }) {
   );
 }
 
+function ProductList({ products, businessName }: { products: Product[], businessName: string }) {
+    const productsByCategory = useMemo(() => {
+        const hasCategories = products.some(p => p.category);
+        if (!hasCategories) {
+            return { 'default': products };
+        }
+
+        return products.reduce((acc, product) => {
+            const category = product.category || 'Otros';
+            if (!acc[category]) {
+                acc[category] = [];
+            }
+            acc[category].push(product);
+            return acc;
+        }, {} as Record<string, Product[]>);
+
+    }, [products]);
+
+    const categories = Object.keys(productsByCategory);
+
+    // If there are no categories, render a simple grid
+    if (categories.length === 1 && categories[0] === 'default') {
+        return (
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+                {productsByCategory.default.map(p => <ProductCard key={p.id} product={p} businessName={businessName}/>)}
+            </div>
+        );
+    }
+    
+    // If there are categories, render an accordion
+    return (
+        <Accordion type="multiple" defaultValue={categories} className="w-full space-y-4">
+            {categories.map(category => (
+                <AccordionItem key={category} value={category} className="border-b-0">
+                     <AccordionTrigger className="text-lg font-headline bg-muted/50 px-4 rounded-md hover:no-underline">
+                        {category}
+                    </AccordionTrigger>
+                    <AccordionContent className="pt-4">
+                        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+                            {productsByCategory[category].map(p => <ProductCard key={p.id} product={p} businessName={businessName}/>)}
+                        </div>
+                    </AccordionContent>
+                </AccordionItem>
+            ))}
+        </Accordion>
+    );
+}
+
 
 function RestaurantActions() {
     return (
@@ -109,8 +158,8 @@ function ActionsPanel({ business }: { business: Business }) {
 
 
 export default function BusinessPage() {
-  const params = useParams<{ slug: string }>();
-  const slug = params.slug;
+  const params = useParams();
+  const slug = params.slug as string;
   
   const business = useMemo(() => getBusinessBySlug(slug), [slug]);
 
@@ -151,9 +200,7 @@ export default function BusinessPage() {
                     </h2>
 
                     { (business.products && business.products.length > 0) &&
-                        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-                            {business.products.map(p => <ProductCard key={p.id} product={p} businessName={business.name}/>)}
-                        </div>
+                       <ProductList products={business.products} businessName={business.name} />
                     }
 
                     { (business.services && business.services.length > 0) &&

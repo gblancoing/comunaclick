@@ -21,9 +21,9 @@ export const businesses: Business[] = [
     coords: { lat: -33.4005, lng: -70.5753 },
     imageId: 'restaurant-1',
     products: [
-      { id: 'p1', name: 'Lomo Saltado', description: 'Trozos de carne de res salteados con cebolla, tomate y papas fritas.', price: 12500, imageId: 'product-1' },
-      { id: 'p2', name: 'Pastel de Choclo', description: 'Clásico pastel chileno con pino de carne y cubierta de maíz.', price: 10900, imageId: 'product-2' },
-      { id: 'p3', name: 'Ceviche Mixto', description: 'Pescado y mariscos frescos marinados en jugo de limón.', price: 14000, imageId: 'product-3' },
+      { id: 'p3', name: 'Ceviche Mixto', description: 'Pescado y mariscos frescos marinados en jugo de limón.', price: 14000, imageId: 'product-3', category: 'Entradas' },
+      { id: 'p1', name: 'Lomo Saltado', description: 'Trozos de carne de res salteados con cebolla, tomate y papas fritas.', price: 12500, imageId: 'product-1', category: 'Platos de Fondo' },
+      { id: 'p2', name: 'Pastel de Choclo', description: 'Clásico pastel chileno con pino de carne y cubierta de maíz.', price: 10900, imageId: 'product-2', category: 'Platos de Fondo' },
     ],
   },
   {
@@ -45,8 +45,8 @@ export const businesses: Business[] = [
     coords: { lat: -33.4163, lng: -70.5983 },
     imageId: 'pharmacy-1',
     products: [
-      { id: 'p4', name: 'Paracetamol 500mg', description: 'Caja con 20 comprimidos para el alivio del dolor y la fiebre.', price: 2500, imageId: 'product-4' },
-      { id: 'p5', name: 'Vitamina C Efervescente', description: 'Tubo con 10 tabletas efervescentes sabor naranja.', price: 4500, imageId: 'product-5' },
+      { id: 'p4', name: 'Paracetamol 500mg', description: 'Caja con 20 comprimidos para el alivio del dolor y la fiebre.', price: 2500, imageId: 'product-4', category: 'Medicamentos sin receta' },
+      { id: 'p5', name: 'Vitamina C Efervescente', description: 'Tubo con 10 tabletas efervescentes sabor naranja.', price: 4500, imageId: 'product-5', category: 'Vitaminas y Suplementos' },
     ],
   },
   {
@@ -94,8 +94,8 @@ export const businesses: Business[] = [
     coords: { lat: -33.4245, lng: -70.6521 },
     imageId: 'store-1',
     products: [
-      { id: 'p6', name: 'Martillo Carpintero', description: 'Mango de madera, cabeza de acero forjado.', price: 8990, imageId: 'product-6' },
-      { id: 'p7', name: 'Set de Destornilladores', description: 'Juego de 6 piezas, punta magnética.', price: 15990, imageId: 'product-7' },
+      { id: 'p6', name: 'Martillo Carpintero', description: 'Mango de madera, cabeza de acero forjado.', price: 8990, imageId: 'product-6', category: 'Herramientas Manuales' },
+      { id: 'p7', name: 'Set de Destornilladores', description: 'Juego de 6 piezas, punta magnética.', price: 15990, imageId: 'product-7', category: 'Herramientas Manuales' },
     ],
   },
 ];
