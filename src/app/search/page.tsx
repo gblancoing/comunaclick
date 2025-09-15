@@ -12,9 +12,11 @@ import {
 } from "@/components/ui/select"
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { SearchIcon } from 'lucide-react';
+import { SearchIcon, Map, List } from 'lucide-react';
 import { useApiIsLoaded } from '@vis.gl/react-google-maps';
 import { useSearchParams } from 'next/navigation';
+import { useState } from 'react';
+import { Card } from '@/components/ui/card';
 
 export default function SearchPage() {
   const searchParams = useSearchParams();
@@ -23,10 +25,11 @@ export default function SearchPage() {
   
   const businesses = searchBusinesses(q, category === 'all' ? undefined : category);
   const isMapLoaded = useApiIsLoaded();
+  const [showMap, setShowMap] = useState(false);
 
   return (
     <div className="container mx-auto px-4 py-6 md:py-8">
-      <div className="bg-card p-4 rounded-lg shadow-sm mb-6 md:mb-8">
+      <Card className="p-4 mb-6 md:mb-8 shadow-sm">
         <form className="grid sm:grid-cols-1 md:grid-cols-3 gap-4 items-end">
             <div className="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
@@ -54,29 +57,37 @@ export default function SearchPage() {
             Filtrar
           </Button>
         </form>
-      </div>
+      </Card>
 
-      <div className="grid lg:grid-cols-2 gap-8">
-        <div className="lg:h-[calc(100vh-12rem)] lg:sticky top-24">
-            <h2 className="text-xl md:text-2xl font-headline mb-4">Resultados ({businesses.length})</h2>
-            {businesses.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 overflow-y-auto max-h-[calc(100vh-15rem)] lg:pr-2">
-                {businesses.map((business) => (
-                <BusinessCard key={business.id} business={business} />
-                ))}
-            </div>
-            ) : (
-            <div className="text-center py-16">
-                <p className="text-muted-foreground">No se encontraron negocios que coincidan con tu búsqueda.</p>
-            </div>
-            )}
-        </div>
+      <div className="flex justify-between items-center mb-4">
+        <h2 className="text-xl md:text-2xl font-headline">Resultados ({businesses.length})</h2>
         {isMapLoaded && (
-          <div className="h-96 lg:h-auto rounded-lg overflow-hidden hidden lg:block">
-              <MapComponent businesses={businesses} />
-          </div>
+          <Button variant="outline" onClick={() => setShowMap(!showMap)}>
+            {showMap ? <List className="mr-2 h-4 w-4" /> : <Map className="mr-2 h-4 w-4" />}
+            {showMap ? 'Ver Lista' : 'Ver Mapa'}
+          </Button>
         )}
       </div>
+
+      {showMap && isMapLoaded ? (
+         <div className="h-[60vh] rounded-lg overflow-hidden">
+            <MapComponent businesses={businesses} />
+        </div>
+      ) : (
+        <>
+          {businesses.length > 0 ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+              {businesses.map((business) => (
+              <BusinessCard key={business.id} business={business} />
+              ))}
+          </div>
+          ) : (
+          <div className="text-center py-16">
+              <p className="text-muted-foreground">No se encontraron negocios que coincidan con tu búsqueda.</p>
+          </div>
+          )}
+        </>
+      )}
     </div>
   );
 }
