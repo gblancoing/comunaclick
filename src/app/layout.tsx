@@ -7,6 +7,8 @@ import { Footer } from '@/components/layout/footer';
 import './globals.css';
 import MapProvider from '@/components/map-provider';
 import { CartProvider } from '@/hooks/use-cart';
+import { usePathname } from 'next/navigation';
+
 
 // This is a client component, so we can't use Metadata here.
 // export const metadata: Metadata = {
@@ -22,6 +24,9 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const pathname = usePathname();
+  const isDashboard = pathname.startsWith('/dashboard');
+
   return (
     <html lang="es" className="scroll-smooth">
       <head>
@@ -35,10 +40,10 @@ export default function RootLayout({
       <body className="font-body antialiased bg-background text-foreground">
         <CartProvider>
           <MapProvider>
-            <div className="flex flex-col min-h-screen">
-              <Header />
-              <main className="flex-grow">{children}</main>
-              <Footer />
+            <div className={`flex flex-col min-h-screen ${isDashboard ? '' : ''}`}>
+              {!isDashboard && <Header />}
+              <main className={`${isDashboard ? '' : 'flex-grow'}`}>{children}</main>
+              {!isDashboard && <Footer />}
             </div>
             <Toaster />
           </MapProvider>
