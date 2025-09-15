@@ -47,9 +47,9 @@ const NavLink = ({ href, label, icon: Icon }: { href: string; label: string; ico
 
 function SidebarNav() {
     // NOTE: In a real app, you would get the business type from the logged-in user's session.
-    // We are hardcoding it to 'product' for now to show the correct dashboard.
-    // Change back to 'service' to see the other dashboard.
-    const businessType: 'product' | 'service' = 'product';
+    // We are hardcoding it to 'service' for now to show the service-oriented dashboard.
+    // Change to 'product' to see the other dashboard.
+    const businessType: 'product' | 'service' = 'service';
     
     const navItems = businessType === 'product' ? productNavItems : serviceNavItems;
 
