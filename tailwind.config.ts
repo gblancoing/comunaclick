@@ -17,8 +17,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        body: ['Alegreya', 'serif'],
-        headline: ['Belleza', 'sans-serif'],
+        body: ['Roboto', 'sans-serif'],
+        headline: ['"Exo 2"', 'sans-serif'],
         code: ['monospace'],
       },
       colors: {
