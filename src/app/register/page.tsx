@@ -2,8 +2,9 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { Building, FileText, MapPin, Phone, Mail, Fingerprint, Send } from "lucide-react";
+import { Building, FileText, MapPin, Phone, Mail, Fingerprint, Send, Briefcase } from "lucide-react";
 
 export default function RegisterBusinessPage() {
   return (
@@ -28,7 +29,22 @@ export default function RegisterBusinessPage() {
                     <Input id="business-name" placeholder="Ej: Restaurante Buen Sabor" className="pl-10" />
                   </div>
                 </div>
-                <div className="space-y-2">
+                 <div className="space-y-2">
+                  <Label htmlFor="business-type">Su empresa ofrece</Label>
+                   <div className="relative">
+                     <Briefcase className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground z-10" />
+                    <Select required>
+                      <SelectTrigger id="business-type" className="pl-10">
+                        <SelectValue placeholder="Seleccione una opción" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="service">Servicios</SelectItem>
+                        <SelectItem value="product">Comercial de productos</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+                <div className="space-y-2 md:col-span-2">
                   <Label htmlFor="business-rut">RUT de la Empresa o Representante</Label>
                   <div className="relative">
                     <Fingerprint className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
