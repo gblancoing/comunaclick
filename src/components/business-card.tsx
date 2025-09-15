@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import type { Business } from '@/lib/types';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { getImageById } from '@/lib/placeholder-images';
 import { ArrowRight, Utensils, Stethoscope, Scissors, Store } from 'lucide-react';
 
 const categoryIcons = {
@@ -25,7 +25,7 @@ type BusinessCardProps = {
 };
 
 export function BusinessCard({ business }: BusinessCardProps) {
-  const image = PlaceHolderImages.find((img) => img.id === business.imageId);
+  const image = getImageById(business.imageId);
 
   return (
     <Link href={`/business/${business.slug}`} className="group block">

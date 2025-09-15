@@ -1,7 +1,7 @@
 import { getBusinessBySlug } from '@/lib/data';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { getImageById } from '@/lib/placeholder-images';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Clock, Mail, MapPin, Phone, Globe, Tag, Clock3 } from 'lucide-react';
@@ -15,7 +15,7 @@ type BusinessPageProps = {
 };
 
 function ProductCard({ product }: { product: Product }) {
-  const image = PlaceHolderImages.find(p => p.id === product.imageId);
+  const image = getImageById(product.imageId);
   return (
     <Card className="overflow-hidden">
       {image &&
@@ -26,7 +26,7 @@ function ProductCard({ product }: { product: Product }) {
       <CardContent className="p-4">
         <h4 className="font-semibold">{product.name}</h4>
         <p className="text-sm text-muted-foreground mb-2">{product.description}</p>
-        <p className="font-bold text-primary">${product.price.toLocaleString('es-CL')}</p>
+        <p className="font-bold text-primary">${new Intl.NumberFormat('es-CL').format(product.price)}</p>
       </CardContent>
     </Card>
   );
@@ -35,17 +35,17 @@ function ProductCard({ product }: { product: Product }) {
 function ServiceCard({ service }: { service: Service }) {
   return (
     <Card>
-      <CardContent className="p-4 flex justify-between items-start">
+      <CardContent className="p-4 flex justify-between items-center">
         <div>
             <h4 className="font-semibold">{service.name}</h4>
             <p className="text-sm text-muted-foreground">{service.description}</p>
-            <div className="flex items-center text-xs text-muted-foreground mt-2">
+        </div>
+        <div className="text-right ml-4 shrink-0">
+            <p className="font-bold text-primary text-lg">${new Intl.NumberFormat('es-CL').format(service.price)}</p>
+            <div className="flex items-center justify-end text-xs text-muted-foreground mt-1">
                 <Clock3 className="h-3 w-3 mr-1" />
                 <span>{service.duration} min</span>
             </div>
-        </div>
-        <div className="text-right ml-4 shrink-0">
-            <p className="font-bold text-primary">${service.price.toLocaleString('es-CL')}</p>
         </div>
       </CardContent>
     </Card>
@@ -60,7 +60,7 @@ export default function BusinessPage({ params }: BusinessPageProps) {
     notFound();
   }
 
-  const image = PlaceHolderImages.find((img) => img.id === business.imageId);
+  const image = getImageById(business.imageId);
 
   return (
     <div>

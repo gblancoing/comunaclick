@@ -1,7 +1,7 @@
 import { getPersonalizedRecommendations } from '@/ai/flows/personalized-recommendations';
 import { Card, CardContent } from '@/components/ui/card';
 import Image from 'next/image';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { getImageById } from '@/lib/placeholder-images';
 
 export async function Recommendations() {
   // Mock user data for demonstration
@@ -32,7 +32,9 @@ export async function Recommendations() {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
       {recommendations.map((item, index) => {
-        const image = PlaceHolderImages.find(p => p.id === `recommendation-${(index % 4) + 1}`)!;
+        const image = getImageById(`recommendation-${(index % 4) + 1}`);
+        if (!image) return null;
+        
         return (
           <Card key={index} className="overflow-hidden group">
             <CardContent className="p-0">
