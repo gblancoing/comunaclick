@@ -4,9 +4,11 @@ import Image from 'next/image';
 import { getImageById } from '@/lib/placeholder-images';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Clock, Mail, MapPin, Phone, Globe, Tag, Clock3 } from 'lucide-react';
-import type { Product, Service } from '@/lib/types';
+import { Clock, Mail, MapPin, Phone, Globe, Tag, Clock3, Calendar, Utensils, ShoppingCart, BookOpen } from 'lucide-react';
+import type { Product, Service, Business } from '@/lib/types';
 import { UpdateInfo } from '@/components/update-info';
+import { Button } from '@/components/ui/button';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 type BusinessPageProps = {
   params: {
@@ -50,6 +52,70 @@ function ServiceCard({ service }: { service: Service }) {
       </CardContent>
     </Card>
   );
+}
+
+function HairdresserActions() {
+    return (
+        <Card>
+            <CardHeader>
+                <CardTitle className="font-headline text-xl flex items-center"><Calendar className="mr-2 text-primary" /> Agendar una Cita</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+                <div className="space-y-2">
+                    <label className="text-sm font-medium">Peluquero/a</label>
+                    <Select>
+                        <SelectTrigger>
+                            <SelectValue placeholder="Selecciona un profesional" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="pro1">Juan Pérez</SelectItem>
+                            <SelectItem value="pro2">María González</SelectItem>
+                            <SelectItem value="pro3">Cualquiera disponible</SelectItem>
+                        </SelectContent>
+                    </Select>
+                </div>
+                 <div className="space-y-2">
+                    <label className="text-sm font-medium">Servicio</label>
+                    <Select>
+                        <SelectTrigger>
+                            <SelectValue placeholder="Selecciona un servicio" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="serv1">Corte de Dama</SelectItem>
+                            <SelectItem value="serv2">Corte de Varón</SelectItem>
+                            <SelectItem value="serv3">Coloración</SelectItem>
+                        </SelectContent>
+                    </Select>
+                </div>
+                <Button className="w-full" disabled>Ver Horarios Disponibles</Button>
+            </CardContent>
+        </Card>
+    );
+}
+
+function RestaurantActions({business}: {business: Business}) {
+    return (
+        <Card>
+            <CardHeader>
+                <CardTitle className="font-headline text-xl flex items-center"><BookOpen className="mr-2 text-primary" /> Acciones</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3">
+                <Button className="w-full" variant="outline" disabled><Utensils className="mr-2" /> Reservar una mesa</Button>
+                <Button className="w-full" disabled><ShoppingCart className="mr-2" /> Pedir en línea</Button>
+            </CardContent>
+        </Card>
+    )
+}
+
+function ActionsPanel({ business }: { business: Business }) {
+    switch (business.category) {
+        case 'hairdresser':
+            return <HairdresserActions />;
+        case 'restaurant':
+            return <RestaurantActions business={business} />;
+        default:
+            return null;
+    }
 }
 
 
@@ -106,6 +172,9 @@ export default function BusinessPage({ params }: BusinessPageProps) {
                 </section>
                 </div>
                 <aside className="space-y-6 md:sticky top-24 self-start">
+                    {business.category !== 'store' && business.category !== 'pharmacy' && 
+                        <ActionsPanel business={business} />
+                    }
                     <Card>
                         <CardHeader>
                             <CardTitle className="font-headline text-xl">Información</CardTitle>
