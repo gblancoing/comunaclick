@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Logo } from './logo';
-import { PackagePlus, Menu, Search, Home, Gift, ShoppingCart, Trash2, Loader2 } from 'lucide-react';
+import { PackagePlus, Menu, Search, Home, Gift, ShoppingCart, Trash2, Loader2, LayoutDashboard } from 'lucide-react';
 import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle, SheetFooter } from '@/components/ui/sheet';
 import { useCart } from '@/hooks/use-cart';
 import Image from 'next/image';
@@ -13,6 +13,7 @@ import React, { useState } from 'react';
 
 const navLinks = [
   { href: "/search", label: "Explorar", icon: Search},
+  { href: "/dashboard", label: "Mi Negocio", icon: LayoutDashboard},
   { href: "#", label: "Ofertas", icon: Gift},
   { href: "#", label: "Blog", icon: Home},
 ];
@@ -25,6 +26,16 @@ function CartSheet() {
 
     const handleCheckout = async () => {
       setIsCheckingOut(true);
+      if (items.length === 0) {
+        toast({
+          title: "Carrito vacío",
+          description: "Agrega productos a tu carrito antes de pagar.",
+          variant: "destructive",
+        });
+        setIsCheckingOut(false);
+        return;
+      }
+
       const response = await checkout(items);
       setIsCheckingOut(false);
       

@@ -31,6 +31,7 @@ export type Product = {
   price: number;
   imageId: string;
   category?: string;
+  stock?: number;
 };
 
 export type CartItem = Product & {
@@ -44,3 +45,13 @@ export type Service = {
   price: number;
   duration: number; // in minutes
 };
+
+// Types for Dashboard
+export type Sale = {
+  id: string;
+  product: string;
+  customer: string;
+  date: string;
+  amount: number;
+  status: 'completado' | 'pendiente' | 'cancelado';
+}
