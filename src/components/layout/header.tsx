@@ -22,9 +22,11 @@ export function Header() {
           </Link>
         </nav>
         <div className="flex items-center ml-auto">
-          <Button>
-            <PackagePlus className="mr-2 h-4 w-4" />
-            Registra tu negocio
+          <Button asChild>
+            <Link href="/register">
+              <PackagePlus className="mr-2 h-4 w-4" />
+              Registra tu negocio
+            </Link>
           </Button>
         </div>
       </div>
