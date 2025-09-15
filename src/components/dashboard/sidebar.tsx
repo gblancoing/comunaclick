@@ -4,17 +4,24 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion } from 'framer-motion';
-import { Home, Package, CreditCard, LayoutDashboard } from 'lucide-react';
+import { Home, Package, CreditCard, LayoutDashboard, Calendar, ClipboardList, Settings } from 'lucide-react';
 import { Logo } from '@/components/layout/logo';
 import { Button } from '../ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '../ui/sheet';
 import { Menu } from 'lucide-react';
 import { useState } from 'react';
+import { Separator } from '../ui/separator';
 
-const navItems = [
+const productNavItems = [
   { href: '/dashboard', label: 'Panel Principal', icon: LayoutDashboard },
   { href: '/dashboard/sales', label: 'Ventas', icon: CreditCard },
   { href: '/dashboard/products', label: 'Productos', icon: Package },
+];
+
+const serviceNavItems = [
+    { href: '/dashboard/appointments', label: 'Citas', icon: ClipboardList },
+    { href: '/dashboard/calendar', label: 'Calendario', icon: Calendar },
+    { href: '/dashboard/services', label: 'Servicios', icon: Settings },
 ];
 
 const NavLink = ({ href, label, icon: Icon }: { href: string; label: string; icon: React.ElementType }) => {
@@ -39,6 +46,9 @@ const NavLink = ({ href, label, icon: Icon }: { href: string; label: string; ico
 
 
 function SidebarNav() {
+    // NOTE: In a real app, you would determine the business type from user session
+    const businessType: 'product' | 'service' | 'all' = 'all';
+
     return (
         <div className="flex h-full flex-col">
             <div className="flex h-16 items-center border-b px-4 lg:h-20 lg:px-6">
@@ -47,10 +57,25 @@ function SidebarNav() {
                 </Link>
             </div>
             <div className="flex-1">
-                <nav className="grid items-start gap-2 p-2 text-sm font-medium lg:px-4">
-                    {navItems.map((item) => (
-                        <NavLink key={item.href} {...item} />
-                    ))}
+                <nav className="grid items-start gap-1 p-2 text-sm font-medium lg:px-4">
+                    {(businessType === 'product' || businessType === 'all') && (
+                        <>
+                            {productNavItems.map((item) => (
+                                <NavLink key={item.href} {...item} />
+                            ))}
+                        </>
+                    )}
+                     {(businessType === 'all') && (
+                        <Separator className="my-2"/>
+                     )}
+                    {(businessType === 'service' || businessType === 'all') && (
+                         <>
+                            <p className="px-3 py-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider">Gestión de Servicios</p>
+                            {serviceNavItems.map((item) => (
+                                <NavLink key={item.href} {...item} />
+                            ))}
+                        </>
+                    )}
                 </nav>
             </div>
             <div className="mt-auto p-4 border-t">

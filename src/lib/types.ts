@@ -1,3 +1,4 @@
+
 export type BusinessCategory = 'restaurant' | 'pharmacy' | 'hairdresser' | 'store';
 
 export type Business = {
@@ -54,4 +55,14 @@ export type Sale = {
   date: string;
   amount: number;
   status: 'completado' | 'pendiente' | 'cancelado';
+}
+
+export type Appointment = {
+    id: string;
+    service: string;
+    customer: string;
+    date: string;
+    time: string;
+    amount: number;
+    status: 'confirmada' | 'pendiente' | 'completada' | 'cancelada';
 }
