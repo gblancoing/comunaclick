@@ -122,7 +122,7 @@ function CartSheet() {
 export function Header() {
   const mobileNavLinks = [
     { href: "/search", label: "Explorar", icon: Search},
-    { href: "/dashboard", label: "Mi Negocio", icon: LayoutDashboard},
+    { href: "/login", label: "Mi Negocio", icon: LayoutDashboard},
     { href: "#", label: "Ofertas", icon: Gift},
     { href: "#", label: "Blog", icon: Home},
   ];
@@ -171,7 +171,7 @@ export function Header() {
           <Tooltip>
             <TooltipTrigger asChild>
                 <Button variant="ghost" size="icon" asChild>
-                  <Link href="/dashboard">
+                  <Link href="/login">
                     <LayoutDashboard />
                     <span className="sr-only">Mi Negocio</span>
                   </Link>
