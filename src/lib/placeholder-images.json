@@ -1,3 +1,100 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-1",
+      "description": "A bustling local street market with friendly vendors and fresh produce.",
+      "imageUrl": "https://picsum.photos/seed/hero1/1920/1080",
+      "imageHint": "local market"
+    },
+    {
+      "id": "restaurant-1",
+      "description": "Cozy interior of a family-owned restaurant with warm lighting.",
+      "imageUrl": "https://picsum.photos/seed/restaurant1/800/600",
+      "imageHint": "cozy restaurant"
+    },
+    {
+      "id": "pharmacy-1",
+      "description": "Clean and modern interior of a pharmacy with well-stocked shelves.",
+      "imageUrl": "https://picsum.photos/seed/pharmacy1/800/600",
+      "imageHint": "modern pharmacy"
+    },
+    {
+      "id": "hairdresser-1",
+      "description": "Stylish and bright salon with modern chairs and mirrors.",
+      "imageUrl": "https://picsum.photos/seed/hairdresser1/800/600",
+      "imageHint": "stylish salon"
+    },
+    {
+      "id": "store-1",
+      "description": "A hardware store with tools neatly organized on the walls.",
+      "imageUrl": "https://picsum.photos/seed/store1/800/600",
+      "imageHint": "hardware store"
+    },
+    {
+      "id": "product-1",
+      "description": "A delicious plate of Lomo Saltado.",
+      "imageUrl": "https://picsum.photos/seed/product1/400/300",
+      "imageHint": "lomo saltado"
+    },
+    {
+      "id": "product-2",
+      "description": "A traditional Chilean Pastel de Choclo in a clay dish.",
+      "imageUrl": "https://picsum.photos/seed/product2/400/300",
+      "imageHint": "pastel choclo"
+    },
+    {
+      "id": "product-3",
+      "description": "A fresh and colorful bowl of mixed ceviche.",
+      "imageUrl": "https://picsum.photos/seed/product3/400/300",
+      "imageHint": "ceviche bowl"
+    },
+    {
+      "id": "product-4",
+      "description": "A blister pack of Paracetamol tablets.",
+      "imageUrl": "https://picsum.photos/seed/product4/400/300",
+      "imageHint": "medicine pills"
+    },
+    {
+      "id": "product-5",
+      "description": "Effervescent vitamin C tablets dissolving in a glass of water.",
+      "imageUrl": "https://picsum.photos/seed/product5/400/300",
+      "imageHint": "vitamin tablets"
+    },
+    {
+      "id": "product-6",
+      "description": "A classic carpenter's hammer with a wooden handle.",
+      "imageUrl": "https://picsum.photos/seed/product6/400/300",
+      "imageHint": "carpenter hammer"
+    },
+    {
+      "id": "product-7",
+      "description": "A set of screwdrivers with various tips.",
+      "imageUrl": "https://picsum.photos/seed/product7/400/300",
+      "imageHint": "screwdriver set"
+    },
+    {
+      "id": "recommendation-1",
+      "description": "Generic product recommendation image 1",
+      "imageUrl": "https://picsum.photos/seed/rec1/400/300",
+      "imageHint": "gift box"
+    },
+    {
+      "id": "recommendation-2",
+      "description": "Generic product recommendation image 2",
+      "imageUrl": "https://picsum.photos/seed/rec2/400/300",
+      "imageHint": "shopping bag"
+    },
+    {
+      "id": "recommendation-3",
+      "description": "Generic product recommendation image 3",
+      "imageUrl": "https://picsum.photos/seed/rec3/400/300",
+      "imageHint": "coffee cup"
+    },
+    {
+      "id": "recommendation-4",
+      "description": "Generic product recommendation image 4",
+      "imageUrl": "https://picsum.photos/seed/rec4/400/300",
+      "imageHint": "book stack"
+    }
+  ]
 }
