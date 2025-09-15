@@ -1,3 +1,5 @@
+
+'use client';
 import { searchBusinesses } from '@/lib/data';
 import { BusinessCard } from '@/components/business-card';
 import { MapComponent } from '@/components/map-component';
@@ -11,6 +13,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { SearchIcon } from 'lucide-react';
+import { useApiIsLoaded } from '@vis.gl/react-google-maps';
 
 type SearchPageProps = {
   searchParams: {
@@ -22,6 +25,7 @@ type SearchPageProps = {
 export default function SearchPage({ searchParams }: SearchPageProps) {
   const { q = '', category = 'all' } = searchParams;
   const businesses = searchBusinesses(q, category === 'all' ? undefined : category);
+  const isMapLoaded = useApiIsLoaded();
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -70,9 +74,11 @@ export default function SearchPage({ searchParams }: SearchPageProps) {
             </div>
             )}
         </div>
-        <div className="h-96 lg:h-auto rounded-lg overflow-hidden">
-            <MapComponent businesses={businesses} />
-        </div>
+        {isMapLoaded && (
+          <div className="h-96 lg:h-auto rounded-lg overflow-hidden">
+              <MapComponent businesses={businesses} />
+          </div>
+        )}
       </div>
     </div>
   );

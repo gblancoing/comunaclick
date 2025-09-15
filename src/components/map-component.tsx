@@ -1,5 +1,5 @@
 "use client";
-import { Map, AdvancedMarker, Pin } from '@vis.gl/react-google-maps';
+import { Map, AdvancedMarker, Pin, useApiIsLoaded } from '@vis.gl/react-google-maps';
 import type { Business } from '@/lib/types';
 import { useTheme } from 'next-themes';
 import { useEffect, useState } from 'react';
@@ -97,6 +97,7 @@ export function MapComponent({ businesses }: MapProps) {
     const { resolvedTheme } = useTheme();
     const [mapStyle, setMapStyle] = useState(lightMapStyle);
     const [mounted, setMounted] = useState(false);
+    const apiIsLoaded = useApiIsLoaded();
 
     useEffect(() => {
         setMounted(true);
@@ -110,8 +111,8 @@ export function MapComponent({ businesses }: MapProps) {
     
     const center = businesses.length > 0 ? businesses[0].coords : { lat: -33.4379, lng: -70.6506 };
 
-    if (!mounted) {
-        return <div className="h-full w-full bg-muted animate-pulse rounded-lg" />;
+    if (!apiIsLoaded) {
+      return <div className="h-full w-full bg-muted animate-pulse rounded-lg" />;
     }
 
   return (

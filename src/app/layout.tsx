@@ -1,3 +1,5 @@
+
+'use client';
 import type { Metadata } from 'next';
 import { Toaster } from '@/components/ui/toaster';
 import { Header } from '@/components/layout/header';
@@ -5,13 +7,14 @@ import { Footer } from '@/components/layout/footer';
 import './globals.css';
 import MapProvider from '@/components/map-provider';
 
-export const metadata: Metadata = {
-  title: 'ComunaClick',
-  description: 'Descubre y apoya el comercio local en tu comuna.',
-  icons: {
-    icon: '/favicon.ico',
-  },
-};
+// This is a client component, so we can't use Metadata here.
+// export const metadata: Metadata = {
+//   title: 'ComunaClick',
+//   description: 'Descubre y apoya el comercio local en tu comuna.',
+//   icons: {
+//     icon: '/favicon.ico',
+//   },
+// };
 
 export default function RootLayout({
   children,
@@ -21,6 +24,9 @@ export default function RootLayout({
   return (
     <html lang="es" className="scroll-smooth">
       <head>
+        <title>ComunaClick</title>
+        <meta name="description" content="Descubre y apoya el comercio local en tu comuna." />
+        <link rel="icon" href="/favicon.ico" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;700&family=Belleza&display=swap" rel="stylesheet" />
