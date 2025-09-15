@@ -41,7 +41,7 @@ const sendConfirmationEmail = ai.defineTool(
 );
 
 
-export const AppointmentInputSchema = z.object({
+const AppointmentInputSchema = z.object({
   businessName: z.string().describe('The name of the business.'),
   service: z.string().describe('The service being booked.'),
   professional: z.string().describe('The professional the user wants to book with.'),
@@ -54,7 +54,7 @@ export const AppointmentInputSchema = z.object({
 });
 export type AppointmentInput = z.infer<typeof AppointmentInputSchema>;
 
-export const AppointmentOutputSchema = z.object({
+const AppointmentOutputSchema = z.object({
   success: z.boolean().describe('Whether the booking was successful.'),
   confirmationMessage: z.string().describe('A message confirming the booking details.'),
   bookingId: z.string().describe('The unique ID for the booking.'),
