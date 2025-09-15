@@ -2,14 +2,81 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Logo } from './logo';
-import { PackagePlus, Menu, Search, Home, Gift } from 'lucide-react';
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { PackagePlus, Menu, Search, Home, Gift, ShoppingCart, Trash2 } from 'lucide-react';
+import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle, SheetFooter } from '@/components/ui/sheet';
+import { useCart } from '@/hooks/use-cart';
+import Image from 'next/image';
+import { getImageById } from '@/lib/placeholder-images';
 
 const navLinks = [
   { href: "/search", label: "Explorar", icon: Search},
   { href: "#", label: "Ofertas", icon: Gift},
   { href: "#", label: "Blog", icon: Home},
 ];
+
+
+function CartSheet() {
+    const { items, removeItem, clearCart, getTotal } = useCart();
+    
+    return (
+        <Sheet>
+            <SheetTrigger asChild>
+                <Button variant="ghost" size="icon" className="relative">
+                    <ShoppingCart />
+                    {items.length > 0 && (
+                        <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
+                            {items.length}
+                        </span>
+                    )}
+                    <span className="sr-only">Abrir carrito</span>
+                </Button>
+            </SheetTrigger>
+            <SheetContent className="flex flex-col">
+                <SheetHeader>
+                    <SheetTitle className="font-headline text-2xl">Tu Carrito</SheetTitle>
+                </SheetHeader>
+                {items.length > 0 ? (
+                    <>
+                        <div className="flex-1 overflow-y-auto -mx-6 px-6 divide-y">
+                            {items.map(item => {
+                                const image = getImageById(item.imageId);
+                                return (
+                                <div key={item.id} className="py-4 flex gap-4">
+                                    {image && 
+                                      <Image src={image.imageUrl} alt={item.name} width={64} height={64} className="rounded-md object-cover" />
+                                    }
+                                    <div className="flex-1">
+                                        <h4 className="font-semibold">{item.name}</h4>
+                                        <p className="text-sm text-muted-foreground">{item.businessName}</p>
+                                        <p className="text-sm font-bold mt-1">${new Intl.NumberFormat('es-CL').format(item.price)}</p>
+                                    </div>
+                                    <Button variant="ghost" size="icon" onClick={() => removeItem(item.id)}>
+                                        <Trash2 className="h-4 w-4 text-destructive"/>
+                                    </Button>
+                                </div>
+                            )})}
+                        </div>
+                        <SheetFooter className="mt-auto pt-6 border-t space-y-4">
+                            <div className="flex justify-between font-bold text-lg">
+                                <span>Total:</span>
+                                <span>${new Intl.NumberFormat('es-CL').format(getTotal())}</span>
+                            </div>
+                            <Button size="lg" className="w-full">Finalizar Compra</Button>
+                            <Button variant="outline" className="w-full" onClick={clearCart}>Vaciar Carrito</Button>
+                        </SheetFooter>
+                    </>
+                ) : (
+                    <div className="flex-1 flex flex-col items-center justify-center text-center">
+                        <ShoppingCart className="w-16 h-16 text-muted-foreground mb-4"/>
+                        <h3 className="font-headline text-xl mb-2">Tu carrito está vacío</h3>
+                        <p className="text-sm text-muted-foreground">Agrega productos para verlos aquí.</p>
+                    </div>
+                )}
+            </SheetContent>
+        </Sheet>
+    )
+}
+
 
 export function Header() {
   return (
@@ -51,7 +118,8 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <div className="flex items-center ml-auto">
+        <div className="flex items-center ml-auto gap-2">
+          <CartSheet />
           <Button asChild>
             <Link href="/register">
               <PackagePlus className="mr-0 md:mr-2 h-4 w-4" />

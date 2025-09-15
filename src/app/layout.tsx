@@ -6,6 +6,7 @@ import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import './globals.css';
 import MapProvider from '@/components/map-provider';
+import { CartProvider } from '@/hooks/use-cart';
 
 // This is a client component, so we can't use Metadata here.
 // export const metadata: Metadata = {
@@ -32,14 +33,16 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;700&family=Belleza&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased bg-background text-foreground">
-        <MapProvider>
-          <div className="flex flex-col min-h-screen">
-            <Header />
-            <main className="flex-grow">{children}</main>
-            <Footer />
-          </div>
-          <Toaster />
-        </MapProvider>
+        <CartProvider>
+          <MapProvider>
+            <div className="flex flex-col min-h-screen">
+              <Header />
+              <main className="flex-grow">{children}</main>
+              <Footer />
+            </div>
+            <Toaster />
+          </MapProvider>
+        </CartProvider>
       </body>
     </html>
   );

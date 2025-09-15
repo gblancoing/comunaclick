@@ -1,16 +1,19 @@
 
+'use client';
+
 import { getBusinessBySlug } from '@/lib/data';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import { getImageById } from '@/lib/placeholder-images';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Clock, Mail, MapPin, Phone, Globe, Utensils, ShoppingCart, BookOpen } from 'lucide-react';
-import type { Product, Service } from '@/lib/types';
+import { Clock, Mail, MapPin, Phone, Globe, Utensils, ShoppingCart, BookOpen, PlusCircle } from 'lucide-react';
+import type { Product, Service, Business } from '@/lib/types';
 import { UpdateInfo } from '@/components/update-info';
 import { Button } from '@/components/ui/button';
 import { AppointmentScheduler } from '@/components/appointment-scheduler';
-
+import { useCart } from '@/hooks/use-cart';
+import { useToast } from '@/hooks/use-toast';
 
 type BusinessPageProps = {
   params: {
@@ -18,20 +21,37 @@ type BusinessPageProps = {
   };
 };
 
-function ProductCard({ product }: { product: Product }) {
+function ProductCard({ product, businessName }: { product: Product, businessName: string }) {
   const image = getImageById(product.imageId);
+  const { addItem } = useCart();
+  const { toast } = useToast();
+
+  const handleAddToCart = () => {
+    addItem({ ...product, businessName });
+    toast({
+      title: "Producto agregado",
+      description: `${product.name} fue agregado a tu carrito.`,
+    })
+  }
+
   return (
-    <Card className="overflow-hidden">
+    <Card className="overflow-hidden flex flex-col">
       {image &&
         <div className="relative h-32 w-full">
           <Image src={image.imageUrl} alt={product.name} fill className="object-cover" data-ai-hint={image.imageHint} />
         </div>
       }
-      <CardContent className="p-4">
+      <CardContent className="p-4 flex-grow">
         <h4 className="font-semibold">{product.name}</h4>
         <p className="text-sm text-muted-foreground mb-2">{product.description}</p>
         <p className="font-bold text-primary">${new Intl.NumberFormat('es-CL').format(product.price)}</p>
       </CardContent>
+      <CardFooter className="p-2 pt-0">
+          <Button className="w-full" variant="outline" onClick={handleAddToCart}>
+            <PlusCircle className="mr-2 h-4 w-4"/>
+            Agregar al Carrito
+          </Button>
+      </CardFooter>
     </Card>
   );
 }
@@ -71,13 +91,15 @@ function RestaurantActions() {
     )
 }
 
-function ActionsPanel({ business }: { business: ReturnType<typeof getBusinessBySlug> }) {
+function ActionsPanel({ business }: { business: Business }) {
     if (!business) return null;
     
     switch (business.category) {
         case 'hairdresser':
             return <AppointmentScheduler business={business} />;
         case 'restaurant':
+            // No action panel for restaurants with products, actions are on products themselves.
+            if (business.products && business.products.length > 0) return null;
             return <RestaurantActions />;
         default:
             return null;
@@ -126,7 +148,7 @@ export default function BusinessPage({ params }: BusinessPageProps) {
 
                     { (business.products && business.products.length > 0) &&
                         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-                            {business.products.map(p => <ProductCard key={p.id} product={p} />)}
+                            {business.products.map(p => <ProductCard key={p.id} product={p} businessName={business.name}/>)}
                         </div>
                     }
 

@@ -32,6 +32,10 @@ export type Product = {
   imageId: string;
 };
 
+export type CartItem = Product & {
+    businessName: string;
+}
+
 export type Service = {
   id:string;
   name: string;
