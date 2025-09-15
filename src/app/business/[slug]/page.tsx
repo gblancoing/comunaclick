@@ -7,21 +7,15 @@ import Image from 'next/image';
 import { getImageById } from '@/lib/placeholder-images';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Clock, Mail, MapPin, Phone, Globe, Utensils, ShoppingCart, BookOpen, PlusCircle } from 'lucide-react';
+import { Clock, Mail, MapPin, Phone, Globe, Utensils, ShoppingCart, BookOpen, PlusCircle, ListFilter, LayoutGrid } from 'lucide-react';
 import type { Product, Service, Business } from '@/lib/types';
 import { UpdateInfo } from '@/components/update-info';
 import { Button } from '@/components/ui/button';
 import { AppointmentScheduler } from '@/components/appointment-scheduler';
 import { useCart } from '@/hooks/use-cart';
 import { useToast } from '@/hooks/use-toast';
-import { useMemo } from 'react';
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { useMemo, useState } from 'react';
 
-type BusinessPageProps = {
-  params: {
-    slug: string;
-  };
-};
 
 function ProductCard({ product, businessName }: { product: Product, businessName: string }) {
   const image = getImageById(product.imageId);
@@ -37,21 +31,21 @@ function ProductCard({ product, businessName }: { product: Product, businessName
   }
 
   return (
-    <Card className="overflow-hidden flex flex-col">
+    <Card className="overflow-hidden flex flex-col group">
       {image &&
-        <div className="relative h-32 w-full">
-          <Image src={image.imageUrl} alt={product.name} fill className="object-cover" data-ai-hint={image.imageHint} />
+        <div className="relative h-40 w-full">
+          <Image src={image.imageUrl} alt={product.name} fill className="object-cover transition-transform duration-300 group-hover:scale-105" data-ai-hint={image.imageHint} />
         </div>
       }
-      <CardContent className="p-4 flex-grow">
-        <h4 className="font-semibold">{product.name}</h4>
-        <p className="text-sm text-muted-foreground mb-2">{product.description}</p>
-        <p className="font-bold text-primary">${new Intl.NumberFormat('es-CL').format(product.price)}</p>
+      <CardContent className="p-3 flex-grow flex flex-col">
+        <h4 className="font-semibold text-base leading-tight truncate">{product.name}</h4>
+        <p className="text-sm text-muted-foreground mb-2 line-clamp-2">{product.description}</p>
+        <p className="font-bold text-primary mt-auto">${new Intl.NumberFormat('es-CL').format(product.price)}</p>
       </CardContent>
       <CardFooter className="p-2 pt-0">
           <Button className="w-full" variant="outline" onClick={handleAddToCart}>
             <PlusCircle className="mr-2 h-4 w-4"/>
-            Agregar al Carrito
+            Agregar
           </Button>
       </CardFooter>
     </Card>
@@ -79,66 +73,67 @@ function ServiceCard({ service }: { service: Service }) {
 }
 
 function ProductList({ products, businessName }: { products: Product[], businessName: string }) {
-    const productsByCategory = useMemo(() => {
-        const hasCategories = products.some(p => p.category);
-        if (!hasCategories) {
-            return { 'default': products };
-        }
+    const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
 
-        return products.reduce((acc, product) => {
+    const categories = useMemo(() => {
+        const cats = products.reduce((acc, product) => {
             const category = product.category || 'Otros';
-            if (!acc[category]) {
-                acc[category] = [];
+            if (!acc.includes(category)) {
+                acc.push(category);
             }
-            acc[category].push(product);
             return acc;
-        }, {} as Record<string, Product[]>);
-
+        }, [] as string[]);
+        return cats.length > 1 ? cats : [];
     }, [products]);
 
-    const categories = Object.keys(productsByCategory);
+    const filteredProducts = useMemo(() => {
+        if (!selectedCategory) return products;
+        return products.filter(p => (p.category || 'Otros') === selectedCategory);
+    }, [products, selectedCategory]);
 
-    // If there are no categories, render a simple grid
-    if (categories.length === 1 && categories[0] === 'default') {
-        return (
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-                {productsByCategory.default.map(p => <ProductCard key={p.id} product={p} businessName={businessName}/>)}
-            </div>
-        );
-    }
-    
-    // If there are categories, render an accordion
+    const hasCategories = categories.length > 0;
+
     return (
-        <Accordion type="multiple" defaultValue={categories} className="w-full space-y-4">
-            {categories.map(category => (
-                <AccordionItem key={category} value={category} className="border-b-0">
-                     <AccordionTrigger className="text-lg font-headline bg-muted/50 px-4 rounded-md hover:no-underline">
-                        {category}
-                    </AccordionTrigger>
-                    <AccordionContent className="pt-4">
-                        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-                            {productsByCategory[category].map(p => <ProductCard key={p.id} product={p} businessName={businessName}/>)}
-                        </div>
-                    </AccordionContent>
-                </AccordionItem>
-            ))}
-        </Accordion>
+        <div className={hasCategories ? "grid md:grid-cols-4 gap-8" : ""}>
+           {hasCategories && (
+               <aside className="md:col-span-1">
+                  <div className="sticky top-24">
+                    <h3 className="text-lg font-headline mb-4 flex items-center">
+                        <ListFilter className="w-4 h-4 mr-2" />
+                        Categorías
+                    </h3>
+                    <ul className="space-y-2">
+                        <li>
+                            <Button 
+                                variant={!selectedCategory ? "secondary" : "ghost"}
+                                className="w-full justify-start"
+                                onClick={() => setSelectedCategory(null)}
+                            >
+                                Todas
+                            </Button>
+                        </li>
+                        {categories.map(category => (
+                            <li key={category}>
+                                <Button
+                                    variant={selectedCategory === category ? "secondary" : "ghost"}
+                                    className="w-full justify-start"
+                                    onClick={() => setSelectedCategory(category)}
+                                >
+                                    {category}
+                                </Button>
+                            </li>
+                        ))}
+                    </ul>
+                  </div>
+               </aside>
+           )}
+           <div className={hasCategories ? "md:col-span-3" : ""}>
+                <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6">
+                    {filteredProducts.map(p => <ProductCard key={p.id} product={p} businessName={businessName}/>)}
+                </div>
+           </div>
+        </div>
     );
-}
-
-
-function RestaurantActions() {
-    return (
-        <Card>
-            <CardHeader>
-                <CardTitle className="font-headline text-lg md:text-xl flex items-center"><BookOpen className="mr-2 text-primary" /> Acciones</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-3">
-                <Button className="w-full" variant="outline" disabled><Utensils className="mr-2" /> Reservar una mesa</Button>
-                <Button className="w-full" disabled><ShoppingCart className="mr-2" /> Pedir en línea</Button>
-            </CardContent>
-        </Card>
-    )
 }
 
 function ActionsPanel({ business }: { business: Business }) {
@@ -146,11 +141,7 @@ function ActionsPanel({ business }: { business: Business }) {
     
     switch (business.category) {
         case 'hairdresser':
-            return <AppointmentScheduler business={business} />;
-        case 'restaurant':
-            // No action panel for restaurants with products, actions are on products themselves.
-            if (business.products && business.products.length > 0) return null;
-            return <RestaurantActions />;
+            return <div className="flex justify-center"><AppointmentScheduler business={business} /></div>;
         default:
             return null;
     }
@@ -189,31 +180,32 @@ export default function BusinessPage() {
             </div>
         </header>
 
-        <div className="container mx-auto px-4 py-6 md:py-8">
-            <div className="grid md:grid-cols-3 gap-6 md:gap-8">
-                <div className="md:col-span-2 space-y-8">
-                <section>
-                    <h2 className="text-xl md:text-2xl font-headline mb-4">
-                        {business.category === 'restaurant' ? 'Menú' : 
-                         business.category === 'hairdresser' ? 'Servicios' :
-                         'Productos'}
-                    </h2>
+        <div className="container mx-auto px-4 py-8 md:py-12">
+            <section className="space-y-8">
+                <h2 className="text-2xl md:text-3xl font-headline flex items-center">
+                    <LayoutGrid className="mr-3 text-primary"/>
+                    {business.category === 'restaurant' ? 'Menú' : 
+                        business.category === 'hairdresser' ? 'Servicios' :
+                        'Productos'}
+                </h2>
 
-                    { (business.products && business.products.length > 0) &&
-                       <ProductList products={business.products} businessName={business.name} />
-                    }
+                { (business.products && business.products.length > 0) &&
+                    <ProductList products={business.products} businessName={business.name} />
+                }
 
-                    { (business.services && business.services.length > 0) &&
-                        <div className="space-y-4">
-                            {business.services.map(s => <ServiceCard key={s.id} service={s} />)}
-                        </div>
-                    }
-                </section>
-                </div>
-                <aside className="space-y-6 md:sticky top-24 self-start">
-                    {business.category !== 'store' && business.category !== 'pharmacy' && 
-                        <ActionsPanel business={business} />
-                    }
+                { (business.services && business.services.length > 0) &&
+                    <div className="space-y-4 max-w-4xl mx-auto">
+                        {business.services.map(s => <ServiceCard key={s.id} service={s} />)}
+                    </div>
+                }
+
+                {business.category === 'hairdresser' && <ActionsPanel business={business} />}
+            </section>
+        </div>
+
+        <footer className="bg-muted/50 mt-12 md:mt-20">
+             <div className="container mx-auto px-4 py-10 md:py-16">
+                <div className="grid md:grid-cols-3 gap-8">
                     <Card>
                         <CardHeader>
                             <CardTitle className="font-headline text-lg md:text-xl">Información</CardTitle>
@@ -241,9 +233,10 @@ export default function BusinessPage() {
                         </CardContent>
                     </Card>
                     <UpdateInfo storeName={business.name} storeUrl={business.contact.website} />
-                </aside>
+                </div>
             </div>
-        </div>
+        </footer>
     </div>
   );
-}
+
+    
